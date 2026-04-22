@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHOST PROTOCOL — AI-Powered Elite Ethical Hacking Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --acid: #00ff41;
+    --acid2: #00d4ff;
+    --red: #ff003c;
+    --gold: #ffd700;
+    --dark: #020a04;
+    --dark2: #050f07;
+    --panel: rgba(0,255,65,0.04);
+    --border: rgba(0,255,65,0.2);
+    --text: #b0ffb8;
+    --dim: rgba(0,255,65,0.5);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.4;
+  }
+
+  .grid-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(0,255,65,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,65,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridPulse 8s ease-in-out infinite;
+    z-index: 0;
+  }
+
+  @keyframes gridPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .matrix-rain {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .rain-col {
+    position: absolute;
+    top: -100%;
+    width: 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--acid);
+    opacity: 0.15;
+    animation: fall linear infinite;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0); opacity: 0.2; }
+    100% { transform: translateY(200vh); opacity: 0; }
+  }
+
+  .content { position: relative; z-index: 10; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+  }
+
+  .hero-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--acid);
+    background: rgba(0,255,65,0.08);
+    border: 1px solid var(--dim);
+    padding: 8px 24px;
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+    animation: blink 2s step-end infinite;
+    text-transform: uppercase;
+  }
+
+  @keyframes blink {
+    0%, 100% { border-color: var(--dim); }
+    50% { border-color: var(--acid); box-shadow: 0 0 20px rgba(0,255,65,0.3); }
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(60px, 12vw, 160px);
+    line-height: 0.85;
+    letter-spacing: 8px;
+    color: var(--acid);
+    text-shadow:
+      0 0 20px rgba(0,255,65,0.6),
+      0 0 60px rgba(0,255,65,0.3),
+      0 0 120px rgba(0,255,65,0.1);
+    animation: titleGlow 4s ease-in-out infinite;
+    margin-bottom: 10px;
+  }
+
+  @keyframes titleGlow {
+    0%, 100% { text-shadow: 0 0 20px rgba(0,255,65,0.6), 0 0 60px rgba(0,255,65,0.3); }
+    50% { text-shadow: 0 0 40px rgba(0,255,65,0.9), 0 0 80px rgba(0,255,65,0.5), 0 0 150px rgba(0,255,65,0.2); }
+  }
+
+  .hero-subtitle-line {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(20px, 4vw, 50px);
+    color: var(--acid2);
+    letter-spacing: 12px;
+    text-shadow: 0 0 20px rgba(0,212,255,0.5);
+    margin-bottom: 30px;
+  }
+
+  .hero-description {
+    max-width: 700px;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(176,255,184,0.7);
+    margin-bottom: 50px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 60px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stat { text-align: center; }
+
+  .stat-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(255,215,0,0.5);
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .cta-btn {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--acid);
+    border: none;
+    padding: 18px 50px;
+    cursor: crosshair;
+    position: relative;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    animation: ctaPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes ctaPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(0,255,65,0.4); }
+    50% { box-shadow: 0 0 50px rgba(0,255,65,0.8), 0 0 100px rgba(0,255,65,0.3); }
+  }
+
+  .cta-btn:hover { background: var(--acid2); transform: translateY(-3px); }
+
+  /* DIVIDER */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 40px;
+    margin: 20px 0;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--acid), transparent);
+  }
+
+  .divider-text {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 4px;
+    white-space: nowrap;
+  }
+
+  section {
+    padding: 80px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--acid2);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(40px, 6vw, 80px);
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+  }
+
+  .section-title span { color: var(--acid); text-shadow: 0 0 20px rgba(0,255,65,0.5); }
+
+  /* PHILOSOPHY */
+  .philosophy {
+    background: var(--dark2);
+    border-left: 3px solid var(--acid);
+    border-top: 1px solid var(--border);
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+
+  .philosophy::before {
+    content: 'MINDSET_INIT.exe';
+    position: absolute;
+    top: 20px; right: 30px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 2px;
+  }
+
+  .philosophy p {
+    font-size: 18px;
+    line-height: 1.9;
+    color: rgba(176,255,184,0.85);
+    font-weight: 300;
+    max-width: 900px;
+  }
+
+  .philosophy p strong { color: var(--acid); font-weight: 700; }
+
+  /* ARCHITECT PANEL */
+  .architect-panel {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--acid2);
+    padding: 50px 60px;
+    margin: 40px 0;
+    position: relative;
+  }
+
+  .architect-panel::before {
+    content: 'ARCHITECT_MODE.exe';
+    position: absolute;
+    top: 20px; right: 30px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: rgba(0,212,255,0.4);
+    letter-spacing: 2px;
+  }
+
+  .architect-panel h3 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 32px;
+    color: var(--acid2);
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px rgba(0,212,255,0.4);
+  }
+
+  .architect-panel p {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: rgba(176,255,184,0.7);
+    line-height: 1.9;
+    max-width: 900px;
+  }
+
+  .architect-panel p strong { color: var(--gold); }
+
+  /* TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 30px 0;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+  }
+
+  .data-table th {
+    background: rgba(0,255,65,0.08);
+    color: var(--acid);
+    padding: 14px 20px;
+    text-align: left;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    font-size: 11px;
+  }
+
+  .data-table td {
+    padding: 14px 20px;
+    border: 1px solid rgba(0,255,65,0.08);
+    color: rgba(176,255,184,0.75);
+    vertical-align: top;
+    line-height: 1.7;
+  }
+
+  .data-table tr:hover td { background: rgba(0,255,65,0.03); }
+
+  .data-table td:first-child { color: var(--gold); font-weight: 700; }
+  .data-table td:last-child { color: var(--acid2); }
+
+  /* PHASES */
+  .phases-container { display: grid; gap: 2px; }
+
+  .phase {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 4px solid;
+    padding: 0;
+    transition: all 0.4s;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .phase:nth-child(1) { border-left-color: #00ff41; }
+  .phase:nth-child(2) { border-left-color: #00d4ff; }
+  .phase:nth-child(3) { border-left-color: #ff9500; }
+  .phase:nth-child(4) { border-left-color: #ff003c; }
+  .phase:nth-child(5) { border-left-color: #bf00ff; }
+  .phase:nth-child(6) { border-left-color: #ffd700; }
+  .phase:nth-child(7) { border-left-color: #ffffff; }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 25px 35px;
+  }
+
+  .phase-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    min-width: 50px;
+    opacity: 0.4;
+  }
+
+  .phase-meta { flex: 1; }
+
+  .phase-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .phase-duration {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 3px;
+  }
+
+  .phase-toggle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 20px;
+    color: var(--dim);
+    transition: transform 0.3s;
+  }
+
+  .phase.open .phase-toggle { transform: rotate(45deg); color: var(--acid); }
+
+  .phase-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .phase.open .phase-body { max-height: 6000px; }
+
+  .phase-content { padding: 0 35px 35px 35px; }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+  }
+
+  .module-card {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 20px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .module-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .module-card:hover::before { opacity: 1; }
+  .module-card:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+  .module-icon { font-size: 24px; margin-bottom: 10px; display: block; }
+
+  .module-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .module-desc {
+    font-size: 13px;
+    color: rgba(176,255,184,0.5);
+    line-height: 1.6;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .ai-tag {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    padding: 3px 8px;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--acid2);
+    letter-spacing: 2px;
+    margin-top: 10px;
+    text-transform: uppercase;
+  }
+
+  /* GOD PROJECTS SECTION */
+  .god-projects {
+    margin-top: 35px;
+    border-top: 1px solid rgba(255,215,0,0.15);
+    padding-top: 30px;
+  }
+
+  .god-projects-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px rgba(255,215,0,0.4);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .god-projects-title::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 2px;
+    background: var(--gold);
+    box-shadow: 0 0 8px var(--gold);
+  }
+
+  .god-projects-title::after {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 2px;
+    background: var(--gold);
+    box-shadow: 0 0 8px var(--gold);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+  }
+
+  .project-card {
+    background: rgba(255,215,0,0.03);
+    border: 1px solid rgba(255,215,0,0.12);
+    border-left: 3px solid var(--gold);
+    padding: 18px 20px;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .project-card:hover {
+    background: rgba(255,215,0,0.06);
+    border-color: rgba(255,215,0,0.35);
+    transform: translateX(4px);
+    box-shadow: -4px 0 20px rgba(255,215,0,0.1);
+  }
+
+  .project-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    color: rgba(255,215,0,0.4);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .project-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .project-desc {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: rgba(176,255,184,0.5);
+    line-height: 1.7;
+  }
+
+  .project-diff {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    padding: 2px 7px;
+    margin-top: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .diff-god { background: rgba(255,215,0,0.1); border: 1px solid rgba(255,215,0,0.3); color: var(--gold); }
+  .diff-elite { background: rgba(255,0,60,0.1); border: 1px solid rgba(255,0,60,0.3); color: var(--red); }
+  .diff-ultra { background: rgba(191,0,255,0.1); border: 1px solid rgba(191,0,255,0.3); color: #bf00ff; }
+
+  /* AI ARSENAL */
+  .ai-arsenal {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .ai-tool {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    padding: 30px;
+    position: relative;
+    transition: all 0.3s;
+    overflow: hidden;
+  }
+
+  .ai-tool::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 60px; height: 60px;
+    background: radial-gradient(circle, rgba(0,255,65,0.08), transparent);
+    transition: all 0.3s;
+  }
+
+  .ai-tool:hover {
+    border-color: var(--acid);
+    box-shadow: 0 0 30px rgba(0,255,65,0.1), inset 0 0 30px rgba(0,255,65,0.03);
+    transform: translateY(-4px);
+  }
+
+  .ai-tool:hover::after { width: 200px; height: 200px; }
+
+  .tool-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--acid);
+    margin-bottom: 8px;
+    text-shadow: 0 0 10px rgba(0,255,65,0.4);
+  }
+
+  .tool-purpose {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--acid2);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+  }
+
+  .tool-desc {
+    font-size: 14px;
+    color: rgba(176,255,184,0.6);
+    line-height: 1.7;
+  }
+
+  /* SKILLS MATRIX */
+  .skills-matrix {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 40px;
+  }
+
+  .skill-item {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(0,255,65,0.1);
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+  }
+
+  .skill-item:hover { border-color: var(--acid); background: rgba(0,255,65,0.05); }
+
+  .skill-level { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .level-god { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+  .level-elite { background: var(--red); box-shadow: 0 0 8px var(--red); }
+  .level-advanced { background: var(--acid2); box-shadow: 0 0 8px var(--acid2); }
+  .level-intermediate { background: var(--acid); box-shadow: 0 0 8px var(--acid); }
+
+  .skill-name {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: rgba(176,255,184,0.8);
+  }
+
+  /* TERMINAL */
+  .terminal {
+    background: #000;
+    border: 1px solid var(--border);
+    border-top: 30px solid #1a1a1a;
+    position: relative;
+    padding: 30px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    line-height: 2;
+    margin: 40px 0;
+    overflow-x: auto;
+  }
+
+  .terminal::before {
+    content: '● ● ●';
+    position: absolute;
+    top: -22px; left: 20px;
+    font-size: 12px;
+    letter-spacing: 6px;
+    color: #555;
+  }
+
+  .terminal::after {
+    content: 'GHOST_PROTOCOL_v7.0 — ETHICAL HACKER TERMINAL';
+    position: absolute;
+    top: -20px; left: 60px; right: 20px;
+    font-size: 10px;
+    color: #444;
+    letter-spacing: 2px;
+    text-align: center;
+  }
+
+  .t-prompt { color: var(--acid); }
+  .t-cmd { color: #fff; }
+  .t-out { color: rgba(176,255,184,0.6); }
+  .t-warn { color: var(--gold); }
+  .t-err { color: var(--red); }
+  .t-info { color: var(--acid2); }
+  .t-cursor {
+    display: inline-block;
+    width: 10px; height: 15px;
+    background: var(--acid);
+    animation: cursor 1s step-end infinite;
+    vertical-align: text-bottom;
+  }
+  @keyframes cursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  /* VALUE BANNER */
+  .value-banner {
+    background: linear-gradient(135deg, rgba(255,215,0,0.05), rgba(255,0,60,0.05));
+    border: 1px solid rgba(255,215,0,0.2);
+    padding: 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin: 60px 0;
+  }
+
+  .value-banner::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse, rgba(255,215,0,0.03) 0%, transparent 60%);
+    animation: rotateBg 20s linear infinite;
+  }
+
+  @keyframes rotateBg { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .value-amount {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(50px, 10vw, 120px);
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 0 40px rgba(255,215,0,0.6), 0 0 80px rgba(255,215,0,0.3);
+    display: block;
+    position: relative;
+    z-index: 1;
+  }
+
+  .value-label {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 30px;
+    letter-spacing: 8px;
+    color: rgba(255,255,255,0.6);
+    position: relative;
+    z-index: 1;
+    margin-top: 10px;
+  }
+
+  /* BLOCKQUOTE */
+  .elite-quote {
+    background: rgba(0,0,0,0.6);
+    border-left: 4px solid var(--gold);
+    padding: 30px 40px;
+    margin: 30px 0;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    color: var(--gold);
+    line-height: 1.9;
+    position: relative;
+  }
+
+  .elite-quote::before {
+    content: '"';
+    font-family: 'Bebas Neue', cursive;
+    font-size: 80px;
+    color: rgba(255,215,0,0.1);
+    position: absolute;
+    top: -10px; left: 20px;
+    line-height: 1;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    text-align: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 3px;
+    position: relative;
+    z-index: 10;
+  }
+
+  @media (max-width: 768px) {
+    section { padding: 60px 20px; }
+    .philosophy { padding: 30px; }
+    .architect-panel { padding: 30px; }
+    .hero-stats { gap: 30px; }
+    .phase-header { gap: 15px; }
+    .value-banner { padding: 40px 20px; }
+  }
+
+  .phase:nth-child(1) .phase-num { color: #00ff41; }
+  .phase:nth-child(2) .phase-num { color: #00d4ff; }
+  .phase:nth-child(3) .phase-num { color: #ff9500; }
+  .phase:nth-child(4) .phase-num { color: #ff003c; }
+  .phase:nth-child(5) .phase-num { color: #bf00ff; }
+  .phase:nth-child(6) .phase-num { color: #ffd700; }
+  .phase:nth-child(7) .phase-num { color: #ffffff; }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  .glitch { position: relative; }
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    font-family: inherit;
+    font-size: inherit;
+  }
+  .glitch::before {
+    color: var(--red);
+    clip: rect(0, 900px, 0, 0);
+    animation: glitch1 4s infinite;
+  }
+  .glitch::after {
+    color: var(--acid2);
+    clip: rect(0, 900px, 0, 0);
+    animation: glitch2 4s infinite;
+  }
+  @keyframes glitch1 {
+    0%, 95%, 100% { clip: rect(0,0,0,0); }
+    96% { clip: rect(10px, 900px, 20px, 0); transform: skewX(-5deg); }
+    97% { clip: rect(40px, 900px, 60px, 0); transform: skewX(3deg); }
+    98% { clip: rect(5px, 900px, 30px, 0); transform: skewX(-2deg); }
+  }
+  @keyframes glitch2 {
+    0%, 93%, 100% { clip: rect(0,0,0,0); }
+    94% { clip: rect(30px, 900px, 50px, 0); transform: skewX(4deg); }
+    95% { clip: rect(15px, 900px, 35px, 0); transform: skewX(-3deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="matrix-rain" id="matrixRain"></div>
+<div class="grid-bg"></div>
+
+<div class="content">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">◈ CLASSIFIED PROGRAM ◈ CLEARANCE LEVEL: OMEGA ◈</div>
+    <h1 class="hero-title glitch" data-text="GHOST">GHOST</h1>
+    <h1 class="hero-title glitch" style="color:#fff; font-size: clamp(30px,6vw,80px); letter-spacing:20px; text-shadow: none;" data-text="PROTOCOL">PROTOCOL</h1>
+    <div class="hero-subtitle-line">AI — POWERED ETHICAL HACKING ACADEMY</div>
+    <p class="hero-description">
+      // FROM ZERO KNOWLEDGE TO ABSOLUTE MASTERY //<br>
+      // WHERE AI IS YOUR WEAPON, NOT YOUR ENEMY //<br>
+      // YOU DON'T JUST HACK SYSTEMS — YOU UNDERSTAND THEM AT THE GOD LEVEL //
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number">7</span>
+        <span class="stat-label">Phases</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">$900B</span>
+        <span class="stat-label">Skill Value</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">AI×∞</span>
+        <span class="stat-label">Multiplier</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">70</span>
+        <span class="stat-label">God Projects</span>
+      </div>
+    </div>
+    <a href="#roadmap" class="cta-btn">ENTER THE PROTOCOL ▶</a>
+  </div>
+
+  <!-- PHILOSOPHY -->
+  <section class="fade-in">
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <div class="divider-text">// THE ELITE MINDSET //</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="philosophy">
+      <p>
+        The world changed. AI is not your competition — <strong>AI is your amplifier</strong>. Every hacker who fights against AI will be replaced by one who wields it. You are not here to become a script kiddie. You are not here to memorize tools.
+        <br><br>
+        You are here to <strong>understand the entire battlefield</strong> — networks, systems, human psychology, cryptography, and artificial intelligence — so deeply that when you touch a system, you already know every path, every weakness, every defense.
+        <br><br>
+        This curriculum doesn't make you a hacker. <strong>It makes you the architect of security itself.</strong> You will use AI to think faster, analyze deeper, automate smarter, and find what no human alone can find. The goal is not to hack. The goal is to <strong>be so far ahead of attackers that you're already inside their mind before they move.</strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- ARCHITECT INTRO -->
+  <section class="fade-in" style="padding-top:0;">
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <div class="divider-text">// THE COGNITIVE FORCE MULTIPLIER //</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="architect-panel">
+      <h3>STOP USING AI AS A SEARCH ENGINE</h3>
+      <p>
+        To become a <strong>"God-tier" ethical hacker in the age of AI</strong>, you must stop using AI as a search engine and start using it as a Cognitive Force Multiplier. The goal is to let AI handle the "grunt work" — scanning, basic scripting, boilerplate — so you can focus on <strong>Architectural Vulnerabilities</strong> and <strong>Logic Flaws</strong> that machines can't yet see.
+        <br><br>
+        A normal hacker follows a tutorial. <strong>A God-tier hacker understands the protocol so well that they can predict where the developer was tired and made a mistake.</strong> This is your $900 Billion roadmap to elite status.
+      </p>
+    </div>
+  </section>
+
+  <!-- TERMINAL PREVIEW -->
+  <section class="fade-in" style="padding-top:0;">
+    <div class="terminal">
+      <div><span class="t-prompt">ghost@academy:~$ </span><span class="t-cmd">initialize --student=YOU --level=ZERO</span></div>
+      <div><span class="t-out">> Scanning knowledge base... [EMPTY]</span></div>
+      <div><span class="t-out">> Loading curriculum matrix... [OK]</span></div>
+      <div><span class="t-out">> Injecting AI multiplier protocols... [OK]</span></div>
+      <div><span class="t-warn">> WARNING: This path requires absolute commitment</span></div>
+      <div><span class="t-info">> Phase 1 of 7: FOUNDATIONS — booting...</span></div>
+      <br>
+      <div><span class="t-prompt">ghost@academy:~$ </span><span class="t-cmd">set --mindset="I use AI, I am not replaced by AI"</span></div>
+      <div><span class="t-out">> Mindset updated successfully</span></div>
+      <div><span class="t-out">> Estimated time to ELITE: 18-36 months (2x faster with AI)</span></div>
+      <div><span class="t-out">> Estimated time to GOD LEVEL: when you stop measuring</span></div>
+      <br>
+      <div><span class="t-prompt">ghost@academy:~$ </span><span class="t-cmd">begin --protocol=GHOST --version=7.0</span></div>
+      <div><span class="t-err">> [!] No turning back after this command</span></div>
+      <div><span class="t-prompt">ghost@academy:~$ </span><span class="t-cursor"></span></div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap" class="fade-in">
+    <span class="section-tag">// MASTER ROADMAP //</span>
+    <h2 class="section-title">THE 7 <span>PHASES</span> OF ASCENSION</h2>
+    <p style="font-family:'Share Tech Mono',monospace; font-size:13px; color:var(--dim); margin-bottom:40px;">Click any phase to expand full curriculum + 10 God-Level projects → AI-enhanced learning at every level</p>
+
+    <div class="phases-container">
+
+      <!-- PHASE 1 -->
+      <div class="phase" onclick="togglePhase(this)">
+        <div class="phase-header">
+          <div class="phase-num">01</div>
+          <div class="phase-meta">
+            <div class="phase-title">DIGITAL FOUNDATIONS — THE ARCHITECT'S BASE</div>
+            <div class="phase-duration">⬡ MONTHS 1–6 &nbsp;&nbsp; ⬡ ZERO TO FUNCTIONAL &nbsp;&nbsp; ⬡ NO PREREQUISITES</div>
+          </div>
+          <div class="phase-toggle">+</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-content">
+            <p style="font-family:'Share Tech Mono',monospace; font-size:12px; color:rgba(176,255,184,0.6); margin-bottom:20px;">You cannot hack what you do not understand. Before touching a single tool, you must know how the digital world is built at a molecular level. AI will explain, quiz, and adapt to you.</p>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Skills to Master</th>
+                  <th>AI Integration Strategy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Networking</td>
+                  <td>OSI Model, TCP/IP, BGP, DNS, HTTP/S, Subnetting, Routing Protocols</td>
+                  <td>Use AI to simulate complex network topologies and explain packet headers in real-time</td>
+                </tr>
+                <tr>
+                  <td>Linux / Unix</td>
+                  <td>Kernel internals, Bash scripting, Permissions, Cron, File systems, Processes</td>
+                  <td>Use AI to generate "Hardening Scripts" and then manually audit why they work</td>
+                </tr>
+                <tr>
+                  <td>Systems</td>
+                  <td>Rust &amp; Go (memory-safe vs. high-perf), C/C++ (for exploits), Windows architecture</td>
+                  <td>Feed AI messy C code and ask it to explain the memory layout / stack pointer</td>
+                </tr>
+                <tr>
+                  <td>Cryptography</td>
+                  <td>Hashing, encryption, PKI, TLS/SSL, certificates — the math behind security</td>
+                  <td>Visual AI explanations of algorithms, implement from scratch with AI review</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="modules-grid">
+              <div class="module-card" style="color:#00ff41">
+                <span class="module-icon">🌐</span>
+                <div class="module-title">Networking Deep Dive</div>
+                <div class="module-desc">TCP/IP, DNS, HTTP/S, OSI model, subnetting, routing protocols — how data actually moves</div>
+                <span class="ai-tag">AI: Explain concepts in real-time</span>
+              </div>
+              <div class="module-card" style="color:#00ff41">
+                <span class="module-icon">💻</span>
+                <div class="module-title">Operating Systems Mastery</div>
+                <div class="module-desc">Linux internals, Windows architecture, file systems, processes, memory management</div>
+                <span class="ai-tag">AI: Custom lab environments</span>
+              </div>
+              <div class="module-card" style="color:#00ff41">
+                <span class="module-icon">📝</span>
+                <div class="module-title">Programming for Hackers</div>
+                <div class="module-desc">Python, Bash, PowerShell, Rust, Go, understanding C/C++ for exploits, reading code</div>
+                <span class="ai-tag">AI: Code tutor & debugger</span>
+              </div>
+              <div class="module-card" style="color:#00ff41">
+                <span class="module-icon">🔐</span>
+                <div class="module-title">Cryptography Basics</div>
+                <div class="module-desc">Hashing, encryption, PKI, TLS/SSL, certificates — the math behind security</div>
+                <span class="ai-tag">AI: Visual explanations</span>
+              </div>
+              <div class="module-card" style="color:#00ff41">
+                <span class="module-icon">⚙️</span>
+                <div class="module-title">Virtualization & Labs</div>
+                <div class="module-desc">VMware, VirtualBox, Docker, building your own hacking lab safely at home</div>
+                <span class="ai-tag">AI: Lab setup assistant</span>
+              </div>
+              <div class="module-card" style="color:#00ff41">
+                <span class="module-icon">📖</span>
+                <div class="module-title">Legal & Ethics Framework</div>
+                <div class="module-desc">Laws, responsible disclosure, bug bounty rules, authorization requirements, ethics</div>
+                <span class="ai-tag">AI: Scenario judgment trainer</span>
+              </div>
+            </div>
+
+            <!-- GOD PROJECTS -->
+            <div class="god-projects">
+              <div class="god-projects-title">10 GOD-LEVEL PROJECTS — PHASE 1</div>
+              <div class="projects-grid">
+                <div class="project-card">
+                  <div class="project-num">PROJECT 01</div>
+                  <div class="project-name">Personal Network Topology Emulator</div>
+                  <div class="project-desc">Build a Python + Scapy tool that emulates a full enterprise network topology, generates realistic traffic, and lets you analyze packets in real-time. AI assists in modeling BGP route propagation.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 02</div>
+                  <div class="project-name">Linux Kernel Hardening Engine</div>
+                  <div class="project-desc">Write an AI-assisted tool (Bash + Python) that audits a fresh Linux install, identifies all kernel parameters, generates a custom hardening script, and produces a threat-risk report for each change.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 03</div>
+                  <div class="project-name">Memory Layout Visualizer</div>
+                  <div class="project-desc">Build a C/Python tool that compiles any given C program, maps its memory layout (stack, heap, BSS, data, text segments), and renders a live interactive visualization as the program executes.</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 04</div>
+                  <div class="project-name">Custom TLS Handshake Dissector</div>
+                  <div class="project-desc">From scratch in Python, implement a TLS 1.3 handshake dissector with AI-generated explanations for each byte of the handshake. Output a human-readable annotated protocol transcript.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 05</div>
+                  <div class="project-name">AI-Powered Lab Orchestrator</div>
+                  <div class="project-desc">Build a Docker Compose + Python system that spins up arbitrary vulnerable lab environments (e.g., DVWA, VulnHub VMs) on demand using LLM prompts. "Create a vulnerable Apache 2.4.49 environment."</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 06</div>
+                  <div class="project-name">Hash Cracking Benchmark Suite</div>
+                  <div class="project-desc">Build a framework comparing Hashcat, John the Ripper, and a custom GPU-parallel Python implementation. AI generates wordlists from OSINT context. Measure cracking speed vs. entropy across 10 hash algorithms.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 07</div>
+                  <div class="project-name">Ethical Hacking Legal Case Simulator</div>
+                  <div class="project-num" style="margin-top:6px;"></div>
+                  <div class="project-desc">Build an AI-powered chatbot trained on CFAA, GDPR, and bug bounty program legal texts. Given a scenario, it outputs a legal risk assessment, required authorizations, and recommended disclosure procedure.</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 08</div>
+                  <div class="project-name">Protocol Fuzzer From Scratch</div>
+                  <div class="project-desc">Implement a network protocol fuzzer in Rust that generates mutated packets for TCP/UDP services. Integrate AI to intelligently mutate based on discovered protocol grammar — go beyond random mutation.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 09</div>
+                  <div class="project-name">PKI Infrastructure from Zero</div>
+                  <div class="project-desc">Build a complete internal PKI: root CA, intermediate CAs, certificate issuance/revocation, OCSP responder, and a web dashboard — entirely with OpenSSL + Python. Document every cryptographic decision with AI analysis.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 10</div>
+                  <div class="project-name">Hacker's OS Baseline Profiler</div>
+                  <div class="project-desc">Write a Bash/Python agent that runs on any Linux/Windows host and produces a 360° security baseline: open ports, SUID files, world-writable paths, scheduled tasks, installed software CVEs — with AI risk-scoring for each finding.</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 2 -->
+      <div class="phase" onclick="togglePhase(this)">
+        <div class="phase-header">
+          <div class="phase-num">02</div>
+          <div class="phase-meta">
+            <div class="phase-title">RECONNAISSANCE — KNOWING BEFORE ATTACKING</div>
+            <div class="phase-duration">⬡ MONTHS 3–6 &nbsp;&nbsp; ⬡ INTELLIGENCE IS POWER &nbsp;&nbsp; ⬡ AI-AMPLIFIED OSINT</div>
+          </div>
+          <div class="phase-toggle">+</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-content">
+            <p style="font-family:'Share Tech Mono',monospace; font-size:12px; color:rgba(176,255,184,0.6); margin-bottom:20px;">Elite hackers spend 80% of time here. AI turns you into a recon god — finding what no human can find manually. Instead of manual nmap scans, use AI to analyze massive datasets of subdomains to find "forgotten" dev environments.</p>
+            <div class="modules-grid">
+              <div class="module-card" style="color:#00d4ff">
+                <span class="module-icon">🔍</span>
+                <div class="module-title">OSINT Mastery</div>
+                <div class="module-desc">Shodan, Maltego, theHarvester, Google dorks, WHOIS, certificate transparency — mapping the entire target</div>
+                <span class="ai-tag">AI: Automate OSINT workflows</span>
+              </div>
+              <div class="module-card" style="color:#00d4ff">
+                <span class="module-icon">🗺️</span>
+                <div class="module-title">Network Mapping</div>
+                <div class="module-desc">Nmap, Masscan, network topology discovery, service fingerprinting, OS detection</div>
+                <span class="ai-tag">AI: Interpret scan results</span>
+              </div>
+              <div class="module-card" style="color:#00d4ff">
+                <span class="module-icon">🕵️</span>
+                <div class="module-title">Passive Reconnaissance</div>
+                <div class="module-desc">Zero footprint intel gathering, dark web monitoring, social media profiling, metadata extraction</div>
+                <span class="ai-tag">AI: Pattern recognition engine</span>
+              </div>
+              <div class="module-card" style="color:#00d4ff">
+                <span class="module-icon">📡</span>
+                <div class="module-title">Active Recon & Enumeration</div>
+                <div class="module-desc">DNS enumeration, subdomain discovery, email harvesting, employee profiling, AI-driven Nuclei templates</div>
+                <span class="ai-tag">AI: Build recon automation tools</span>
+              </div>
+            </div>
+
+            <div class="god-projects">
+              <div class="god-projects-title">10 GOD-LEVEL PROJECTS — PHASE 2</div>
+              <div class="projects-grid">
+                <div class="project-card">
+                  <div class="project-num">PROJECT 01</div>
+                  <div class="project-name">AI OSINT Aggregation Engine</div>
+                  <div class="project-desc">Build a Python pipeline that ingests Shodan, theHarvester, Censys, and certificate transparency logs simultaneously, then uses an LLM to correlate findings and produce a prioritized target attack surface map.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 02</div>
+                  <div class="project-name">Forgotten Dev Environment Hunter</div>
+                  <div class="project-desc">Build an AI-powered subdomain brute-forcer that goes beyond wordlists — it analyzes the target's tech stack, company naming conventions, and product names to generate intelligent subdomain guesses. Finds what tools miss.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 03</div>
+                  <div class="project-name">Metadata Extraction & Attribution Engine</div>
+                  <div class="project-desc">Build a tool that downloads public documents (PDFs, Office files, images) from a target domain, extracts all metadata (author, GPS, software, timestamps), and uses AI to build an organizational structure map.</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 04</div>
+                  <div class="project-name">Real-Time CVE Nuclei Template Generator</div>
+                  <div class="project-desc">Build a system that monitors NVD/MITRE RSS feeds, and when a new CVE drops, automatically uses AI to generate a Nuclei detection template, tests it in your lab, and pushes it to your personal scanner within minutes of release.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 05</div>
+                  <div class="project-name">Social Graph Intelligence Mapper</div>
+                  <div class="project-desc">Ingest LinkedIn, Twitter, GitHub public data for a company. Use AI to map org hierarchy, identify key technical staff, correlate personal emails to corporate IDs, and output a visual social graph of targets and relationships.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 06</div>
+                  <div class="project-name">Zero-Footprint Passive Recon Suite</div>
+                  <div class="project-desc">Build a recon tool that never touches the target directly. Using only DNS history, Wayback Machine snapshots, job postings, and certificate logs, reconstruct the target's tech stack timeline going back 10 years.</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 07</div>
+                  <div class="project-name">AI-Powered Google Dork Generator</div>
+                  <div class="project-desc">Given a target company description, build an AI system that generates 100+ context-aware Google dorks, executes them via SERP API, analyzes results, and flags exposed credentials, files, and admin panels automatically.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 08</div>
+                  <div class="project-name">BGP Route & ASN Intelligence Platform</div>
+                  <div class="project-desc">Build a tool using BGPView, RIPE, and ARIN APIs to map a target organization's full IP ranges, BGP peers, and hosting providers. Use AI to infer which IPs are cloud, on-prem, or CDN-fronted for optimal targeting strategy.</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 09</div>
+                  <div class="project-name">Adversarial Search Engine Indexer</div>
+                  <div class="project-desc">Build your own mini-Shodan using Masscan + Nmap + a local database. Continuously scan your lab ranges, fingerprint services, correlate with CPE/CVE databases, and expose a searchable API with AI-generated risk summaries.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 10</div>
+                  <div class="project-name">Recon Report Auto-Generator</div>
+                  <div class="project-desc">Pipe raw recon outputs (Nmap XML, Shodan JSON, WHOIS data) into a Python processor that uses AI to write a fully structured, professional reconnaissance report with executive summary, attack surface analysis, and recommended next steps.</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 3 -->
+      <div class="phase" onclick="togglePhase(this)">
+        <div class="phase-header">
+          <div class="phase-num">03</div>
+          <div class="phase-meta">
+            <div class="phase-title">VULNERABILITY ANALYSIS & EXPLOITATION FUNDAMENTALS</div>
+            <div class="phase-duration">⬡ MONTHS 6–12 &nbsp;&nbsp; ⬡ UNDERSTANDING THE BREAK &nbsp;&nbsp; ⬡ AI EXPLOIT RESEARCHER</div>
+          </div>
+          <div class="phase-toggle">+</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-content">
+            <p style="font-family:'Share Tech Mono',monospace; font-size:12px; color:rgba(176,255,184,0.6); margin-bottom:20px;">Not memorizing CVEs — understanding WHY vulnerabilities exist. Standard SQL injection is dying. The new frontier is Cloud Logic and API Orchestration. AI helps you analyze, understand, and develop exploits from first principles.</p>
+            <div class="modules-grid">
+              <div class="module-card" style="color:#ff9500">
+                <span class="module-icon">🎯</span>
+                <div class="module-title">Vulnerability Scanning</div>
+                <div class="module-desc">Nessus, OpenVAS, Nikto, manual vs automated, CVSS scoring, IAM exploitation, container escapes</div>
+                <span class="ai-tag">AI: Triage & prioritize vulns</span>
+              </div>
+              <div class="module-card" style="color:#ff9500">
+                <span class="module-icon">💥</span>
+                <div class="module-title">Web Application Hacking</div>
+                <div class="module-desc">OWASP Top 10: SQLi, XSS, SSRF, XXE, IDOR, JWT/OAuth2 abuse, S3 misconfigs, business logic</div>
+                <span class="ai-tag">AI: Generate test payloads</span>
+              </div>
+              <div class="module-card" style="color:#ff9500">
+                <span class="module-icon">🔨</span>
+                <div class="module-title">Metasploit Framework</div>
+                <div class="module-desc">Understanding the framework deeply, writing custom modules, post-exploitation, pivoting</div>
+                <span class="ai-tag">AI: Module creation assistant</span>
+              </div>
+              <div class="module-card" style="color:#ff9500">
+                <span class="module-icon">🧠</span>
+                <div class="module-title">Buffer Overflows</div>
+                <div class="module-desc">Stack vs heap, return-oriented programming, shellcode, ASLR/DEP bypass fundamentals</div>
+                <span class="ai-tag">AI: Step-by-step exploit guide</span>
+              </div>
+              <div class="module-card" style="color:#ff9500">
+                <span class="module-icon">🔗</span>
+                <div class="module-title">Network Service Exploitation</div>
+                <div class="module-desc">SMB, FTP, SSH, RDP, SNMP, attacking misconfigurations and weak services</div>
+                <span class="ai-tag">AI: Attack chain builder</span>
+              </div>
+              <div class="module-card" style="color:#ff9500">
+                <span class="module-icon">🏗️</span>
+                <div class="module-title">CTF Training</div>
+                <div class="module-desc">HackTheBox, TryHackMe, PicoCTF — structured practice with real-world scenarios</div>
+                <span class="ai-tag">AI: Hints without spoilers</span>
+              </div>
+            </div>
+
+            <div class="god-projects">
+              <div class="god-projects-title">10 GOD-LEVEL PROJECTS — PHASE 3</div>
+              <div class="projects-grid">
+                <div class="project-card">
+                  <div class="project-num">PROJECT 01</div>
+                  <div class="project-name">AI-Powered DAST Web Scanner</div>
+                  <div class="project-desc">Build a dynamic application security testing tool in Python that uses AI to generate contextual payloads for each endpoint — not generic XSS/SQLi, but payloads adapted to the specific framework, language, and input context detected.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 02</div>
+                  <div class="project-name">Business Logic Vulnerability Finder</div>
+                  <div class="project-desc">Build an AI agent that browses a web app, maps all user flows and state transitions, then probes for race conditions, IDOR, and privilege escalation in multi-step workflows — the bugs scanners completely miss.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 03</div>
+                  <div class="project-name">Custom Metasploit Module Factory</div>
+                  <div class="project-desc">Given a CVE description and PoC code, build an AI pipeline that automatically generates a functional, stable Metasploit module (Ruby), tests it in a lab VM, and outputs a documented, submission-ready module.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 04</div>
+                  <div class="project-name">Buffer Overflow Exploit Tutor</div>
+                  <div class="project-desc">Build an interactive exploit development environment that takes a vulnerable 32/64-bit binary, automatically identifies the overflow offset, finds ROP gadgets, and walks you through building the exploit step by step with AI narration.</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 05</div>
+                  <div class="project-name">JWT Attack Framework</div>
+                  <div class="project-desc">Build a comprehensive JWT security testing tool: algorithm confusion attacks (RS256→HS256), none algorithm, weak secret brute-forcing, kid injection, jku/x5u header attacks. AI explains each attack's cryptographic root cause.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 06</div>
+                  <div class="project-name">CVSS Auto-Triager</div>
+                  <div class="project-desc">Ingest scan results from multiple tools (Nessus, Nikto, OpenVAS), deduplicate findings, and use AI to re-score each vulnerability based on your specific target's context — infrastructure type, data sensitivity, exploitability in-environment.</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 07</div>
+                  <div class="project-name">S3 / Cloud Misconfiguration Hunter</div>
+                  <div class="project-desc">Build a tool that scans for exposed S3 buckets, open Azure Blob containers, public GCS buckets, and misconfigured IAM policies. AI analyzes discovered data to assess actual business impact, not just flag the misconfiguration.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 08</div>
+                  <div class="project-name">Automated CTF Solver Agent</div>
+                  <div class="project-desc">Build an AI agent that can autonomously attempt CTF challenges — it reads the challenge, identifies the category, selects appropriate tools, executes them, and iterates toward the flag. Log every reasoning step for learning review.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 09</div>
+                  <div class="project-name">SSRF Exploitation Chain Builder</div>
+                  <div class="project-desc">Build a lab environment with an SSRF-vulnerable app and an internal metadata service. Write an AI-guided tool that finds SSRF, enumerates internal services, and chains the vulnerability to credential exfiltration — fully documented.</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 10</div>
+                  <div class="project-name">Patch Diffing Vulnerability Finder</div>
+                  <div class="project-desc">Build a pipeline that takes two versions of an open-source project, diffs the changes, feeds them to AI for semantic analysis, and identifies which patches fix security vulnerabilities — often exposing the exact bug before a CVE is published.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 4 -->
+      <div class="phase" onclick="togglePhase(this)">
+        <div class="phase-header">
+          <div class="phase-num">04</div>
+          <div class="phase-meta">
+            <div class="phase-title">ADVANCED ATTACK TECHNIQUES — THINK LIKE AN ADVERSARY</div>
+            <div class="phase-duration">⬡ MONTHS 10–16 &nbsp;&nbsp; ⬡ ADVANCED PERSISTENT THREATS &nbsp;&nbsp; ⬡ RED TEAM OPERATIONS</div>
+          </div>
+          <div class="phase-toggle">+</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-content">
+            <p style="font-family:'Share Tech Mono',monospace; font-size:12px; color:rgba(176,255,184,0.6); margin-bottom:20px;">You now learn to think, plan, and operate like state-sponsored threat actors — while staying completely within ethical and legal boundaries. Low-Level Mastery: you must be comfortable in the "darkness" of Assembly and Binaries.</p>
+            <div class="modules-grid">
+              <div class="module-card" style="color:#ff003c">
+                <span class="module-icon">🎭</span>
+                <div class="module-title">Social Engineering</div>
+                <div class="module-desc">Phishing, vishing, pretexting, physical security bypass, AI-generated spear phishing campaigns, deepfakes</div>
+                <span class="ai-tag">AI: Create realistic scenarios</span>
+              </div>
+              <div class="module-card" style="color:#ff003c">
+                <span class="module-icon">🔑</span>
+                <div class="module-title">Active Directory Attacks</div>
+                <div class="module-desc">Kerberoasting, Pass-the-Hash, Golden/Silver Tickets, BloodHound, domain domination</div>
+                <span class="ai-tag">AI: AD attack path analyzer</span>
+              </div>
+              <div class="module-card" style="color:#ff003c">
+                <span class="module-icon">🌑</span>
+                <div class="module-title">Privilege Escalation</div>
+                <div class="module-desc">Windows & Linux privesc, SUDO abuse, SUID, DLL hijacking, kernel exploits, misconfigurations</div>
+                <span class="ai-tag">AI: Automated enumeration</span>
+              </div>
+              <div class="module-card" style="color:#ff003c">
+                <span class="module-icon">👻</span>
+                <div class="module-title">Evasion & AV Bypass</div>
+                <div class="module-desc">Obfuscation, AMSI bypass, EDR evasion, living-off-the-land techniques, payload crafting</div>
+                <span class="ai-tag">AI: Code mutation engine</span>
+              </div>
+              <div class="module-card" style="color:#ff003c">
+                <span class="module-icon">⛓️</span>
+                <div class="module-title">Lateral Movement & Persistence</div>
+                <div class="module-desc">Pivoting, tunneling, C2 frameworks (Cobalt Strike, Sliver), maintaining access, backdoors</div>
+                <span class="ai-tag">AI: Attack chain simulation</span>
+              </div>
+              <div class="module-card" style="color:#ff003c">
+                <span class="module-icon">☁️</span>
+                <div class="module-title">Cloud Security Attacks</div>
+                <div class="module-desc">AWS/Azure/GCP misconfigurations, IAM exploitation, container escapes, serverless attacks</div>
+                <span class="ai-tag">AI: Cloud posture analyzer</span>
+              </div>
+            </div>
+
+            <div class="god-projects">
+              <div class="god-projects-title">10 GOD-LEVEL PROJECTS — PHASE 4</div>
+              <div class="projects-grid">
+                <div class="project-card">
+                  <div class="project-num">PROJECT 01</div>
+                  <div class="project-name">BloodHound Attack Path AI Optimizer</div>
+                  <div class="project-desc">Import BloodHound Active Directory data into a custom AI pipeline that analyzes all attack paths, ranks them by stealth/impact ratio, and generates step-by-step operational playbooks for each path — including detection evasion guidance.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 02</div>
+                  <div class="project-name">AMSI / EDR Bypass Research Lab</div>
+                  <div class="project-desc">Build a controlled lab environment with multiple EDR solutions installed (CrowdStrike, Defender, SentinelOne trials). Systematically test and document bypass techniques, use AI to analyze telemetry, and build a detection gap matrix.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 03</div>
+                  <div class="project-name">Custom C2 Framework (Rust)</div>
+                  <div class="project-desc">Build a minimal but functional Command & Control framework in Rust: encrypted comms over HTTPS, agent beaconing, task dispatch, file transfer, and screenshot capability. For authorized lab use. Document every architectural decision.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 04</div>
+                  <div class="project-name">AI-Powered Spear Phishing Lab</div>
+                  <div class="project-desc">Build an authorized phishing simulation platform that uses AI to generate hyper-personalized lure emails based on LinkedIn/social data, tracks click/credential events, and produces a human firewall risk report for your organization.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 05</div>
+                  <div class="project-name">Golden Ticket Lifecycle Demonstrator</div>
+                  <div class="project-desc">In an isolated AD lab, implement the full Kerberos Golden Ticket attack lifecycle — from KRBTGT hash extraction to forged ticket creation to lateral movement — with AI-generated detection signatures for the blue team counterpart.</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 06</div>
+                  <div class="project-name">Linux Kernel Exploit Development Sandbox</div>
+                  <div class="project-desc">Set up a kernel debugging environment (QEMU + GDB) and develop a working privilege escalation exploit for a known kernel CVE. Use AI to understand the vulnerability class (UAF, race condition, etc.) and generalize the pattern to find similar bugs.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 07</div>
+                  <div class="project-name">Cloud Kill Chain Automation</div>
+                  <div class="project-desc">Build a full AWS red team automation tool: scan for misconfigs, assume roles via SSRF → IMDS attack, escalate privileges through misconfigured Lambda/SQS, exfiltrate data from S3 — all in a sandboxed AWS account with full remediation docs.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 08</div>
+                  <div class="project-name">Living-Off-The-Land (LOTL) Playbook Engine</div>
+                  <div class="project-desc">Build a tool that, given a target OS + installed software baseline, generates a complete LOTL attack playbook using only built-in Windows/Linux binaries (LOLBins). AI maps each step to MITRE ATT&CK techniques and expected EDR telemetry.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 09</div>
+                  <div class="project-name">Assembly Code Deobfuscator</div>
+                  <div class="project-desc">Build a Ghidra plugin + AI pipeline that takes heavily obfuscated x86/x64 assembly, applies static deobfuscation passes (constant folding, dead code removal), and outputs AI-annotated pseudo-code with variable renaming based on semantic context.</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 10</div>
+                  <div class="project-name">Adversarial Purple Team Simulator</div>
+                  <div class="project-desc">Build a full red-vs-blue simulation framework: red team AI agent executes attack techniques, blue team AI agent monitors SIEM logs and responds. Log every action, measure detection time, and produce a gap analysis report automatically.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 5 -->
+      <div class="phase" onclick="togglePhase(this)">
+        <div class="phase-header">
+          <div class="phase-num">05</div>
+          <div class="phase-meta">
+            <div class="phase-title">AI AS A WEAPON — THE MODERN ELITE HACKER'S ARSENAL</div>
+            <div class="phase-duration">⬡ MONTHS 16–20 &nbsp;&nbsp; ⬡ AI-NATIVE SECURITY &nbsp;&nbsp; ⬡ THE FUTURE IS NOW</div>
+          </div>
+          <div class="phase-toggle">+</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-content">
+            <p style="font-family:'Share Tech Mono',monospace; font-size:12px; color:rgba(176,255,184,0.6); margin-bottom:20px;">This phase separates the elite from everyone else. The next decade of hacking is Adversarial AI. You learn to weaponize AI for every stage of the attack lifecycle — and to defend against AI-powered attacks.</p>
+            <div class="modules-grid">
+              <div class="module-card" style="color:#bf00ff">
+                <span class="module-icon">🤖</span>
+                <div class="module-title">AI-Assisted Recon</div>
+                <div class="module-desc">Using LLMs to process massive OSINT data, find patterns humans miss, build target profiles automatically</div>
+                <span class="ai-tag">AI: Claude + GPT recon pipelines</span>
+              </div>
+              <div class="module-card" style="color:#bf00ff">
+                <span class="module-icon">⚡</span>
+                <div class="module-title">AI Code Analysis</div>
+                <div class="module-desc">Using AI to review source code for vulns 100x faster, automated CVE research, patch diffing</div>
+                <span class="ai-tag">AI: Vulnerability finder agent</span>
+              </div>
+              <div class="module-card" style="color:#bf00ff">
+                <span class="module-icon">🧬</span>
+                <div class="module-title">AI Fuzzing & Discovery</div>
+                <div class="module-desc">Smart fuzzing with ML, AI-driven input generation, discovering unknown attack surfaces</div>
+                <span class="ai-tag">AI: Intelligent fuzzer</span>
+              </div>
+              <div class="module-card" style="color:#bf00ff">
+                <span class="module-icon">📧</span>
+                <div class="module-title">Prompt Injection & LLM Hacking</div>
+                <div class="module-desc">Bypassing system prompts to leak data, training data poisoning, inversion attacks, adversarial inputs</div>
+                <span class="ai-tag">AI: Red teaming AI systems</span>
+              </div>
+              <div class="module-card" style="color:#bf00ff">
+                <span class="module-icon">🛡️</span>
+                <div class="module-title">Attacking AI Systems</div>
+                <div class="module-desc">Prompt injection, model poisoning, adversarial attacks, LLM jailbreaking for security research</div>
+                <span class="ai-tag">AI: Red teaming AI systems</span>
+              </div>
+              <div class="module-card" style="color:#bf00ff">
+                <span class="module-icon">🔮</span>
+                <div class="module-title">AI-Powered Reporting</div>
+                <div class="module-desc">Automated pentest report generation, risk scoring with ML, executive-level briefing creation</div>
+                <span class="ai-tag">AI: Report generation engine</span>
+              </div>
+            </div>
+
+            <div class="god-projects">
+              <div class="god-projects-title">10 GOD-LEVEL PROJECTS — PHASE 5</div>
+              <div class="projects-grid">
+                <div class="project-card">
+                  <div class="project-num">PROJECT 01</div>
+                  <div class="project-name">Private Threat Intelligence LLM (RAG)</div>
+                  <div class="project-desc">Build a personal AI assistant using RAG (vector database + local LLM via Ollama) that ingests every CVE, security whitepaper, and pentest writeup you've studied. Query it during engagements: "What are all known privesc paths for this software version?"</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 02</div>
+                  <div class="project-name">Prompt Injection Attack Suite</div>
+                  <div class="project-desc">Build a comprehensive prompt injection testing framework for LLM-integrated applications. Test direct injection, indirect injection via retrieved documents, jailbreaks, system prompt extraction, and data exfiltration through AI responses.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 03</div>
+                  <div class="project-name">AI-Powered Source Code Auditor</div>
+                  <div class="project-desc">Build a pipeline that ingests entire GitHub repos, chunks them intelligently, and uses AI to trace data flows from user-controlled sources to dangerous sinks (SQL queries, OS commands, file writes) — finding logic flaws SAST tools miss.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 04</div>
+                  <div class="project-name">Adversarial Example Generator</div>
+                  <div class="project-desc">Implement adversarial attacks (FGSM, PGD, Carlini-Wagner) against image classification models. Build a tool that generates adversarial inputs that fool a target AI system while appearing normal to humans — for authorized ML security audits.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 05</div>
+                  <div class="project-name">AI Autonomous Recon Agent</div>
+                  <div class="project-desc">Build a multi-step AI agent (LangChain/AutoGPT architecture) that takes a target domain, autonomously plans and executes a full recon workflow (DNS, OSINT, port scan, vuln scan), and reports findings — running overnight while you sleep.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 06</div>
+                  <div class="project-name">Model Inversion Attack Lab</div>
+                  <div class="project-desc">Set up a lab where you train a model on sensitive data (e.g., synthetic patient data), then implement model inversion attacks to reconstruct training data from the model's outputs. Document mitigations: differential privacy, output perturbation.</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 07</div>
+                  <div class="project-name">AI-Powered Fuzzer (Coverage-Guided + LLM)</div>
+                  <div class="project-desc">Combine AFL++ coverage-guided fuzzing with an LLM layer: AI analyzes code paths not yet covered, generates semantically meaningful inputs (not just random bytes) to reach deeper code, increasing bug discovery rate by 10x on complex parsers.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 08</div>
+                  <div class="project-name">Air-Gapped AI Malware Analyst</div>
+                  <div class="project-desc">Set up a completely offline environment (Ollama + local LLM) that accepts malware samples, decompiles them with Ghidra, feeds assembly + strings to the AI, and produces a behavior report — no internet, no data leakage, full OPSEC.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 09</div>
+                  <div class="project-name">Deepfake Detection & Generation Testbed</div>
+                  <div class="project-desc">Build an authorized social engineering test platform: generate synthetic audio deepfakes of a consenting volunteer's voice using open-source TTS, then build a detection tool. Test your organization's verification procedures against both.</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 10</div>
+                  <div class="project-name">AI Pentest Report Engine v2</div>
+                  <div class="project-desc">Build a full pentest reporting pipeline: ingest raw tool outputs, use AI to deduplicate, correlate attack chains, assess business impact by context, write executive summaries + technical findings, generate remediation tickets — producing a client-ready report in under 5 minutes.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 6 -->
+      <div class="phase" onclick="togglePhase(this)">
+        <div class="phase-header">
+          <div class="phase-num">06</div>
+          <div class="phase-meta">
+            <div class="phase-title">PROFESSIONAL OPERATIONS — REAL-WORLD ELITE WORK</div>
+            <div class="phase-duration">⬡ MONTHS 20–28 &nbsp;&nbsp; ⬡ RED TEAM LEAD &nbsp;&nbsp; ⬡ BUG BOUNTY HUNTER</div>
+          </div>
+          <div class="phase-toggle">+</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-content">
+            <p style="font-family:'Share Tech Mono',monospace; font-size:12px; color:rgba(176,255,184,0.6); margin-bottom:20px;">You stop practicing and start operating. Full professional penetration testing operations, bug bounty programs, and red team campaign management. Elite hackers don't just find bugs; they manage risk.</p>
+            <div class="modules-grid">
+              <div class="module-card" style="color:#ffd700">
+                <span class="module-icon">📋</span>
+                <div class="module-title">Full Pentest Methodology</div>
+                <div class="module-desc">PTES, OSSTMM, NIST frameworks — scoping, rules of engagement, complete engagement lifecycle</div>
+                <span class="ai-tag">AI: Methodology checker</span>
+              </div>
+              <div class="module-card" style="color:#ffd700">
+                <span class="module-icon">🏆</span>
+                <div class="module-title">Bug Bounty Mastery</div>
+                <div class="module-desc">HackerOne, Bugcrowd strategies, triage, building a reputation, $10K+ submissions</div>
+                <span class="ai-tag">AI: Target selection optimizer</span>
+              </div>
+              <div class="module-card" style="color:#ffd700">
+                <span class="module-icon">🎪</span>
+                <div class="module-title">Red Team Operations</div>
+                <div class="module-desc">Full kill chain engagements, adversary simulation, purple team exercises, debrief and remediation</div>
+                <span class="ai-tag">AI: Attack playbook generator</span>
+              </div>
+              <div class="module-card" style="color:#ffd700">
+                <span class="module-icon">📱</span>
+                <div class="module-title">Mobile & IoT Security</div>
+                <div class="module-desc">Android/iOS pentesting, firmware analysis, IoT attack surfaces, hardware hacking basics, Zigbee, BLE, MQTT</div>
+                <span class="ai-tag">AI: Firmware reverse helper</span>
+              </div>
+              <div class="module-card" style="color:#ffd700">
+                <span class="module-icon">🔬</span>
+                <div class="module-title">Malware Analysis</div>
+                <div class="module-desc">Static & dynamic analysis, sandbox environments, reverse engineering, threat intelligence</div>
+                <span class="ai-tag">AI: Malware decompiler aid</span>
+              </div>
+              <div class="module-card" style="color:#ffd700">
+                <span class="module-icon">💼</span>
+                <div class="module-title">Certifications Path</div>
+                <div class="module-desc">OSCP, OSEP, CEH, CISSP, CISM — preparation strategy and AI-powered study acceleration</div>
+                <span class="ai-tag">AI: Exam simulator</span>
+              </div>
+            </div>
+
+            <div class="god-projects">
+              <div class="god-projects-title">10 GOD-LEVEL PROJECTS — PHASE 6</div>
+              <div class="projects-grid">
+                <div class="project-card">
+                  <div class="project-num">PROJECT 01</div>
+                  <div class="project-name">Full-Scope Pentest Simulation (Lab Company)</div>
+                  <div class="project-desc">Build a complete fictional target company in your lab (Active Directory, web apps, cloud infra, VPN). Execute a full PTES-compliant engagement from scoping to final report. Use AI at every phase. This is your portfolio masterpiece.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 02</div>
+                  <div class="project-name">Bug Bounty Target Intelligence System</div>
+                  <div class="project-desc">Build an AI system that monitors HackerOne/Bugcrowd for new programs, analyzes their scope, tech stack, historical payouts, and researcher competition, then recommends which programs offer the best ROI for your specific skill set.</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 03</div>
+                  <div class="project-name">IoT Firmware Extraction & Analysis Kit</div>
+                  <div class="project-desc">Buy 3 cheap IoT devices, extract their firmware (UART, JTAG, flash chip reading), unpack with binwalk, and use AI to audit each for hardcoded credentials, insecure services, and backdoors. Write a full disclosure report for each.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 04</div>
+                  <div class="project-name">Mobile App Security Testing Automation</div>
+                  <div class="project-desc">Build a pipeline that takes an Android APK, automatically decompiles it (JADX), instruments it with Frida, intercepts all network traffic (Burp), and uses AI to flag SSL pinning bypasses, insecure storage, and exported component abuse.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 05</div>
+                  <div class="project-name">Advanced Malware Behavior Profiler</div>
+                  <div class="project-desc">Build a dynamic malware analysis sandbox: Windows VM with Cuckoo Sandbox, network monitoring, registry/file system monitoring. Feed 50 real malware samples, use AI to cluster by behavior, generate YARA rules, and map to MITRE ATT&CK.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 06</div>
+                  <div class="project-name">OSCP Exam Simulator</div>
+                  <div class="project-desc">Build a personal OSCP practice environment: 5 custom vulnerable VMs across different categories (BOF, web, AD, Linux privesc, Windows privesc). AI plays the role of exam proctor — it doesn't give answers but gives hints through Socratic questioning.</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 07</div>
+                  <div class="project-name">Risk Quantification Engine (FAIR Model)</div>
+                  <div class="project-desc">Implement the FAIR (Factor Analysis of Information Risk) model as a software tool. Input: pentest findings + asset context. Output: quantified financial risk in dollars, prioritized by expected annual loss. AI interprets technical findings into business risk language.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 08</div>
+                  <div class="project-name">BLE / Zigbee Protocol Fuzzer</div>
+                  <div class="project-desc">Build a hardware-software fuzzing setup for IoT wireless protocols using an SDR (Software Defined Radio) + HackRF. Fuzz BLE GATT characteristics and Zigbee ZCL frames. Use AI to analyze crashes and identify exploitable conditions in target devices.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 09</div>
+                  <div class="project-name">Threat Intelligence Platform (TIP)</div>
+                  <div class="project-desc">Build a private threat intel platform that ingests MISP feeds, AlienVault OTX, and custom OSINT sources. Use AI to correlate IOCs across campaigns, identify TTPs, and automatically enrich your pentest reports with relevant threat actor context.</div>
+                  <span class="project-diff diff-elite">ELITE</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 10</div>
+                  <div class="project-name">Red Team Campaign Manager</div>
+                  <div class="project-desc">Build a full red team operations management platform: campaign planning, objective tracking, attack path logging, evidence collection, MITRE ATT&CK mapping, and automated debrief report generation. AI suggests next attack steps based on current foothold.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 7 -->
+      <div class="phase" onclick="togglePhase(this)">
+        <div class="phase-header">
+          <div class="phase-num">07</div>
+          <div class="phase-meta">
+            <div class="phase-title">THE GOD LEVEL — RESEARCH, ZERO-DAYS & LEGACY</div>
+            <div class="phase-duration">⬡ MONTHS 28+ &nbsp;&nbsp; ⬡ NO CEILING &nbsp;&nbsp; ⬡ YOU BUILD THE FUTURE</div>
+          </div>
+          <div class="phase-toggle">+</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-content">
+            <p style="font-family:'Share Tech Mono',monospace; font-size:12px; color:rgba(176,255,184,0.6); margin-bottom:20px;">This phase never ends. You are now a researcher, inventor, and thought leader. You discover what others cannot find, build tools the world uses, and define the next era of security. You are building the tools that do the hacking.</p>
+            <div class="modules-grid">
+              <div class="module-card" style="color:#fff">
+                <span class="module-icon">0️⃣</span>
+                <div class="module-title">Zero-Day Research</div>
+                <div class="module-desc">Original vulnerability discovery, responsible disclosure process, CVE assignment, research publication</div>
+                <span class="ai-tag">AI: Research hypothesis engine</span>
+              </div>
+              <div class="module-card" style="color:#fff">
+                <span class="module-icon">⚙️</span>
+                <div class="module-title">Custom Tool Development</div>
+                <div class="module-desc">Build your own exploit frameworks, scanners, and automation tools that the community adopts</div>
+                <span class="ai-tag">AI: Co-developer partner</span>
+              </div>
+              <div class="module-card" style="color:#fff">
+                <span class="module-icon">🔬</span>
+                <div class="module-title">Advanced Reverse Engineering</div>
+                <div class="module-desc">IDA Pro, Ghidra, Binary Ninja mastery, kernel-level debugging, firmware extraction, ROP chains</div>
+                <span class="ai-tag">AI: Assembly translator</span>
+              </div>
+              <div class="module-card" style="color:#fff">
+                <span class="module-icon">🌍</span>
+                <div class="module-title">Critical Infrastructure</div>
+                <div class="module-desc">SCADA/ICS/OT security, power grid, water systems — the highest-stakes ethical hacking work</div>
+                <span class="ai-tag">AI: ICS simulation environment</span>
+              </div>
+              <div class="module-card" style="color:#fff">
+                <span class="module-icon">👑</span>
+                <div class="module-title">Thought Leadership</div>
+                <div class="module-desc">Conference talks (DEF CON, Black Hat), research papers, advisory roles, building your brand</div>
+                <span class="ai-tag">AI: Writing & prep coach</span>
+              </div>
+              <div class="module-card" style="color:#fff">
+                <span class="module-icon">🏛️</span>
+                <div class="module-title">Build Your Academy</div>
+                <div class="module-desc">Train the next generation, consult for governments/enterprises, shape global security policy</div>
+                <span class="ai-tag">AI: Curriculum builder</span>
+              </div>
+            </div>
+
+            <div class="god-projects">
+              <div class="god-projects-title">10 GOD-LEVEL PROJECTS — PHASE 7</div>
+              <div class="projects-grid">
+                <div class="project-card">
+                  <div class="project-num">PROJECT 01</div>
+                  <div class="project-name">Original Zero-Day Discovery & Disclosure</div>
+                  <div class="project-desc">Pick a widely-used open-source project. Build an AI-assisted fuzzing + code audit pipeline specifically targeting it. Find a real, undiscovered vulnerability. Execute responsible disclosure, receive a CVE, and publish a technical writeup. This is the rite of passage.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 02</div>
+                  <div class="project-name">Open-Source Exploit Framework</div>
+                  <div class="project-desc">Build a modular exploit framework that fills a gap Metasploit doesn't cover (e.g., cloud-native attacks, AI system attacks, ICS protocols). Release on GitHub. Write documentation, a tutorial, and present it at a security conference or meetup.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 03</div>
+                  <div class="project-name">ICS/SCADA Security Research Lab</div>
+                  <div class="project-desc">Build a simulated ICS environment using GNS3 + open-source PLCs (OpenPLC). Implement Modbus, DNP3, and IEC 61850 protocol stacks. Research attack scenarios, build detection rules, and publish the first open-source ICS attack/defense training curriculum.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 04</div>
+                  <div class="project-name">AI Security Research Paper</div>
+                  <div class="project-desc">Conduct original research on a novel AI security attack (a new prompt injection class, a new model extraction technique, or an adversarial attack on a specific deployed AI system). Write and submit to a top venue: USENIX Security, Black Hat, or CCS.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 05</div>
+                  <div class="project-name">Kernel Exploit with Mitigation Bypass</div>
+                  <div class="project-desc">Research and develop a working exploit for a modern Linux kernel vulnerability that bypasses current mitigations (KASLR, SMEP, SMAP). Document the entire research process: from source code audit to stable exploit to CVE. The complete elite research artifact.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 06</div>
+                  <div class="project-name">DEF CON / Black Hat Talk Preparation</div>
+                  <div class="project-desc">Pick your most significant research project. Build a live demonstration environment, write a 25-page research paper, and prepare a 45-minute technical talk. Submit to a major security conference. Use AI to sharpen your narrative and anticipate tough reviewer questions.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 07</div>
+                  <div class="project-name">Binary Ninja / IDA Plugin for AI Analysis</div>
+                  <div class="project-desc">Build a reverse engineering plugin (Python API) for Binary Ninja or Ghidra that sends function assembly to a local LLM, renames variables and functions based on semantic understanding, identifies vulnerability patterns, and annotates the disassembly automatically.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 08</div>
+                  <div class="project-name">National-Scale Vulnerability Survey</div>
+                  <div class="project-desc">Using Shodan + Masscan (with appropriate authorization), survey the public internet for a specific vulnerable service class (e.g., all exposed ICS/SCADA in a region, all outdated VPN appliances). Publish a responsible coordinated disclosure report with CERT/CC or a national CSIRT.</div>
+                  <span class="project-diff diff-ultra">ULTRA</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 09</div>
+                  <div class="project-name">Your Own Security Academy</div>
+                  <div class="project-desc">Build a complete training platform: custom vulnerable VMs, learning management system, AI tutor chatbot, and structured courses for the skills you've mastered. Release free tier publicly. Become the mentor you needed at the start. This is legacy.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+                <div class="project-card">
+                  <div class="project-num">PROJECT 10</div>
+                  <div class="project-name">Ghost Protocol v2.0 — Improve This Curriculum</div>
+                  <div class="project-desc">After completing all 7 phases, the final project is to rewrite this entire curriculum based on what you actually learned. What was wrong? What was missing? What should the order have been? Use AI to structure it. Publish it. Give back what was given to you.</div>
+                  <span class="project-diff diff-god">GOD TIER</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AI ARSENAL -->
+  <section class="fade-in">
+    <span class="section-tag">// AI WEAPONS CACHE //</span>
+    <h2 class="section-title">HOW TO USE <span>AI</span> TO BECOME ELITE</h2>
+    <p style="font-family:'Share Tech Mono',monospace; font-size:13px; color:var(--dim); margin-bottom:10px;">Every elite hacker uses these AI tools daily. Not as shortcuts — as force multipliers.</p>
+
+    <div class="ai-arsenal">
+      <div class="ai-tool">
+        <div class="tool-name">CLAUDE / GPT-4</div>
+        <div class="tool-purpose">Thinking Partner & Code Analyst</div>
+        <div class="tool-desc">Use AI to explain vulnerabilities you don't understand. Ask it to review your exploit code. Have it simulate a target's defense logic. Ask "what would a defender see?" to sharpen your stealth. Never copy-paste — understand every line.</div>
+      </div>
+      <div class="ai-tool">
+        <div class="tool-name">GITHUB COPILOT</div>
+        <div class="tool-purpose">Exploit Development Accelerator</div>
+        <div class="tool-desc">Write custom hacking tools 10x faster. Automate tedious pentest tasks. Build custom scanners and fuzzers with AI assistance. Always understand what the code does before you run it — you are in control, not the AI.</div>
+      </div>
+      <div class="ai-tool">
+        <div class="tool-name">VECTOR DATABASES + RAG</div>
+        <div class="tool-purpose">Personal Threat Intelligence Brain</div>
+        <div class="tool-desc">Build your own AI system that knows all CVEs, all writeups you've read, all techniques you've studied. Query it instantly during engagements. This is your personal hacking knowledge graph — always growing.</div>
+      </div>
+      <div class="ai-tool">
+        <div class="tool-name">AI AGENTS (AUTOGPT)</div>
+        <div class="tool-purpose">Automated Recon & Scanning</div>
+        <div class="tool-desc">Deploy AI agents to run reconnaissance workflows autonomously. They scan, enumerate, and report while you focus on deep analysis. You define the mission, AI executes the repetitive work.</div>
+      </div>
+      <div class="ai-tool">
+        <div class="tool-name">LOCAL LLMs (OLLAMA)</div>
+        <div class="tool-purpose">Air-Gapped Operational Security</div>
+        <div class="tool-desc">For sensitive engagements, run AI completely offline. No data leaves your machine. Analyze malware samples, review client code, and get AI assistance with full operational security.</div>
+      </div>
+      <div class="ai-tool">
+        <div class="tool-name">BURP SUITE + COPILOT</div>
+        <div class="tool-purpose">Real-Time HTTP Traffic Analysis</div>
+        <div class="tool-desc">For real-time HTTP traffic analysis. Combine Burp's interception with AI-generated payload suggestions, response analysis, and automatic vulnerability pattern recognition — your web hacking becomes surgical.</div>
+      </div>
+      <div class="ai-tool">
+        <div class="tool-name">CUSTOM GPTs</div>
+        <div class="tool-purpose">Exploit Research Specialist</div>
+        <div class="tool-desc">Build specifically for "Exploit Research" — searching CVE databases and whitepapers, correlating techniques, generating targeted research queries. Your personal exploit research assistant available 24/7.</div>
+      </div>
+      <div class="ai-tool">
+        <div class="tool-name">AI-POWERED SIEM</div>
+        <div class="tool-purpose">Understand Defender Perspective</div>
+        <div class="tool-desc">Study how AI defenses work — Darktrace, Microsoft Sentinel, CrowdStrike. The elite hacker knows what the defender's AI is watching. You evade it by understanding it deeply, not by guessing.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS MATRIX -->
+  <section class="fade-in">
+    <span class="section-tag">// COMPLETE SKILLS INVENTORY //</span>
+    <h2 class="section-title">THE <span>GODLIKE</span> SKILLS MATRIX</h2>
+
+    <div class="skills-matrix">
+      <div class="skill-item"><div class="skill-level level-god"></div><div class="skill-name">AI Integration</div></div>
+      <div class="skill-item"><div class="skill-level level-god"></div><div class="skill-name">Python Automation</div></div>
+      <div class="skill-item"><div class="skill-level level-god"></div><div class="skill-name">Network Analysis</div></div>
+      <div class="skill-item"><div class="skill-level level-god"></div><div class="skill-name">Web App Hacking</div></div>
+      <div class="skill-item"><div class="skill-level level-elite"></div><div class="skill-name">Active Directory</div></div>
+      <div class="skill-item"><div class="skill-level level-elite"></div><div class="skill-name">Exploit Development</div></div>
+      <div class="skill-item"><div class="skill-level level-elite"></div><div class="skill-name">Reverse Engineering</div></div>
+      <div class="skill-item"><div class="skill-level level-elite"></div><div class="skill-name">Red Team Ops</div></div>
+      <div class="skill-item"><div class="skill-level level-elite"></div><div class="skill-name">Cloud Security</div></div>
+      <div class="skill-item"><div class="skill-level level-elite"></div><div class="skill-name">Social Engineering</div></div>
+      <div class="skill-item"><div class="skill-level level-elite"></div><div class="skill-name">Malware Analysis</div></div>
+      <div class="skill-item"><div class="skill-level level-elite"></div><div class="skill-name">Zero-Day Research</div></div>
+      <div class="skill-item"><div class="skill-level level-elite"></div><div class="skill-name">LLM / AI Security</div></div>
+      <div class="skill-item"><div class="skill-level level-advanced"></div><div class="skill-name">Cryptography</div></div>
+      <div class="skill-item"><div class="skill-level level-advanced"></div><div class="skill-name">IoT / Hardware</div></div>
+      <div class="skill-item"><div class="skill-level level-advanced"></div><div class="skill-name">Mobile Hacking</div></div>
+      <div class="skill-item"><div class="skill-level level-advanced"></div><div class="skill-name">OSINT Mastery</div></div>
+      <div class="skill-item"><div class="skill-level level-advanced"></div><div class="skill-name">Threat Intelligence</div></div>
+      <div class="skill-item"><div class="skill-level level-advanced"></div><div class="skill-name">Forensics</div></div>
+      <div class="skill-item"><div class="skill-level level-advanced"></div><div class="skill-name">SCADA / ICS</div></div>
+      <div class="skill-item"><div class="skill-level level-intermediate"></div><div class="skill-name">Assembly / RE</div></div>
+      <div class="skill-item"><div class="skill-level level-intermediate"></div><div class="skill-name">Kernel Exploits</div></div>
+      <div class="skill-item"><div class="skill-level level-intermediate"></div><div class="skill-name">Bash Scripting</div></div>
+      <div class="skill-item"><div class="skill-level level-intermediate"></div><div class="skill-name">Report Writing</div></div>
+      <div class="skill-item"><div class="skill-level level-intermediate"></div><div class="skill-name">Bug Bounty Strategy</div></div>
+      <div class="skill-item"><div class="skill-level level-intermediate"></div><div class="skill-name">Rust / Go</div></div>
+    </div>
+
+    <div style="display:flex; gap:30px; margin-top:25px; flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:10px;"><div style="width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);"></div><span style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--dim);">GOD LEVEL</span></div>
+      <div style="display:flex;align-items:center;gap:10px;"><div style="width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);"></div><span style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--dim);">ELITE</span></div>
+      <div style="display:flex;align-items:center;gap:10px;"><div style="width:12px;height:12px;border-radius:50%;background:var(--acid2);box-shadow:0 0 8px var(--acid2);"></div><span style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--dim);">ADVANCED</span></div>
+      <div style="display:flex;align-items:center;gap:10px;"><div style="width:12px;height:12px;border-radius:50%;background:var(--acid);box-shadow:0 0 8px var(--acid);"></div><span style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--dim);">INTERMEDIATE</span></div>
+    </div>
+  </section>
+
+  <!-- ELITE QUOTE -->
+  <section class="fade-in" style="padding-top:0; padding-bottom:0;">
+    <div class="elite-quote">
+      The Elite Mindset: A normal hacker follows a tutorial. A God-tier hacker understands the protocol so well that they can predict where the developer was tired and made a mistake.
+    </div>
+  </section>
+
+  <!-- VALUE BANNER -->
+  <section class="fade-in" style="padding:0 40px;">
+    <div class="value-banner">
+      <span class="value-amount">$900B</span>
+      <div class="value-label">THE VALUE OF CYBERSECURITY SKILLS IN THE AI ERA</div>
+      <div style="font-family:'Share Tech Mono',monospace; font-size:12px; color:rgba(255,255,255,0.4); margin-top:20px; letter-spacing:2px; position:relative;z-index:1;">
+        Global cybersecurity market · AI security sector · Bug bounty ecosystem · Zero-day market · Consulting industry
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING TERMINAL -->
+  <section class="fade-in">
+    <div class="terminal">
+      <div><span class="t-prompt">ghost@you:~$ </span><span class="t-cmd">status --check-self</span></div>
+      <div><span class="t-info">> You started: ZERO knowledge</span></div>
+      <div><span class="t-info">> Phase 1-3: You understand systems deeply</span></div>
+      <div><span class="t-info">> Phase 4-5: You weaponize AI + advanced techniques</span></div>
+      <div><span class="t-info">> Phase 6: You operate professionally and get paid</span></div>
+      <div><span class="t-info">> Phase 7: You are building the future of security</span></div>
+      <br>
+      <div><span class="t-warn">> KEY PRINCIPLE: AI does not replace you. You command AI.</span></div>
+      <div><span class="t-warn">> You are the intelligence. AI is the execution engine.</span></div>
+      <div><span class="t-warn">> The hacker who masters AI becomes 100x any hacker who doesn't.</span></div>
+      <br>
+      <div><span class="t-out">> Remember: Every great hacker was once exactly where you are now.</span></div>
+      <div><span class="t-out">> The difference: they never stopped. They learned one thing per day.</span></div>
+      <div><span class="t-out">> 1 concept × 365 days × years = UNSTOPPABLE</span></div>
+      <br>
+      <div><span class="t-out">> 70 God-Level projects built = Portfolio that speaks before you do.</span></div>
+      <div><span class="t-out">> Where do you start? Systems, Web, or AI-Adversarial? Choose now.</span></div>
+      <br>
+      <div><span class="t-err">> [GHOST PROTOCOL] You are now initialized. Begin.</span></div>
+      <div><span class="t-prompt">ghost@you:~$ </span><span class="t-cursor"></span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div>◈ GHOST PROTOCOL ACADEMY ◈ AI-POWERED ETHICAL HACKING ◈ FROM ZERO TO ELITE ◈</div>
+    <div style="margin-top:10px; opacity:0.4;">// KNOWLEDGE IS NOT POWER. APPLIED KNOWLEDGE IS POWER. //</div>
+  </footer>
+
+</div>
+
+<script>
+  // MATRIX RAIN
+  const rain = document.getElementById('matrixRain');
+  const chars = '01アイウエオカキクケコ10GHOST';
+  for (let i = 0; i < 40; i++) {
+    const col = document.createElement('div');
+    col.className = 'rain-col';
+    col.style.left = (i * 2.5) + '%';
+    col.style.animationDuration = (Math.random() * 10 + 8) + 's';
+    col.style.animationDelay = (Math.random() * 10) + 's';
+    let text = '';
+    for (let j = 0; j < 30; j++) text += chars[Math.floor(Math.random() * chars.length)] + '<br>';
+    col.innerHTML = text;
+    rain.appendChild(col);
+  }
+
+  // PHASE TOGGLE
+  function togglePhase(el) {
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.phase').forEach(p => p.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+  }
+
+  // SCROLL FADE-IN
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.05 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // SMOOTH SCROLL
+  document.querySelector('.cta-btn').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('roadmap').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Auto-open phase 1 on load
+  setTimeout(() => {
+    document.querySelector('.phase').classList.add('open');
+  }, 1500);
+</script>
+</body>
+</html>
